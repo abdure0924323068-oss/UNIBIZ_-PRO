@@ -1,0 +1,13 @@
+
+{
+  "name": "UNIBIZ PRO",
+  "short_name": "UNIBIZ",
+  "description": "Business Management App",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#166534",
+  "icons": []
+}
