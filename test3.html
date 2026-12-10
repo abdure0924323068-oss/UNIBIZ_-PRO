@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNIBIZ PRO - Debt 3.0</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  padding: 15px;
+}
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+h2 {text-align:center;color:#12345a;}
+.card {
+  background:white;
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:12px;
+}
+input {
+  width:95%;
+  padding:12px;
+  margin:6px 0;
+  border:1px solid #ccc;
+  border-radius:7px;
+}
+button {
+  background:#1261a0;
+  color:white;
+  padding:12px;
+  border:0;
+  border-radius:7px;
+  width:100%;
+  margin-top:8px;
+}
+.customer {
+  border-bottom:1px solid #ddd;
+  padding:10px 0;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>UNIBIZ PRO</h2>
+<h3>የዱቤ አስተዳደር 3.0</h3>
+
+<div class="card">
+<h3>ደንበኛ መመዝገቢያ</h3>
+<input id="name" placeholder="የደንበኛ ስም">
+<input id="phone" placeholder="ስልክ ቁጥር">
+<input id="debt" type="number" placeholder="የዱቤ መጠን">
+<button onclick="addCustomer()">ደንበኛ መዝግብ</button>
+</div>
+
+<div class="card">
+<h3>የዱቤ ዝርዝር</h3>
+<h3 id="total">ጠቅላላ ዕዳ: 0 ብር</h3>
+<div id="list"></div>
+</div>
+</div>
+
+<script>
+let customers = JSON.parse(
+ localStorage.getItem("unibizDebt3") || "[]"
+);
+
+function save() {
+ localStorage.setItem(
+ "unibizDebt3", JSON.stringify(customers)
+ );
+}
+
+function addCustomer() {
+ let name = document.getElementById("name").value.trim();
+ let phone = document.getElementById("phone").value.trim();
+ let debt = Number(document.getElementById("debt").value);
+
+ if(!name || debt <= 0) {
+   alert("ስምና ትክክለኛ የዱቤ መጠን ያስገቡ");
+   return;
+ }
+
+ customers.push({
+   name, phone, debt, paid: 0
+ });
+
+ save();
+ document.getElementById("name").value="";
+ document.getElementById("phone").value="";
+ document.getElementById("debt").value="";
+ render();
+}
+
+function payDebt(index) {
+ let amount = Number(prompt("የከፈለውን ገንዘብ ያስገቡ"));
+ if(!Number.isFinite(amount) || amount <= 0) return;
+
+ let remaining = customers[index].debt - customers[index].paid;
+ if(amount > remaining) {
+   alert("ከቀሪ ዕዳው በላይ መክፈል አይቻልም");
+   return;
+ }
+
+ customers[index].paid += amount;
+ save();
+ render();
+}
+
+function render() {
+ let list = document.getElementById("list");
+ let total = 0;
+ list.innerHTML = "";
+
+ customers.forEach((c,i) => {
+   let remaining = c.debt - c.paid;
+   total += remaining;
+
+   let div = document.createElement("div");
+   div.className = "customer";
+   div.innerHTML = `
+   <b>${escapeHTML(c.name)}</b><br>
+   ስልክ: ${escapeHTML(c.phone || "-")}<br>
+   የመጀመሪያ ዕዳ: ${c.debt} ብር<br>
+   የተከፈለ: ${c.paid} ብር<br>
+   <b>ቀሪ: ${remaining} ብር</b>
+   <button onclick="payDebt(${i})">ክፍያ መዝግብ</button>
+   `;
+   list.appendChild(div);
+ });
+
+ document.getElementById("total").innerText =
+ "ጠቅላላ ቀሪ ዕዳ: " + total + " ብር";
+}
+
+function escapeHTML(value) {
+ return String(value).replace(/[&<>"']/g, ch => ({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[ch]);
+}
+
+render();
+</script>
+</body>
+</html>
