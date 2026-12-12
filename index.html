@@ -1,1 +1,610 @@
 
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b68">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="manifest" href="./manifest.json">
+  <title>UNIBIZ PRO 1.3</title>
+</head>
+
+<head><link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#123b68">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNIBIZ PRO 1.3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#172033}
+header{background:#142b4a;color:white;padding:18px;text-align:center}
+header h2{margin:0}
+header p{margin:6px 0 0;color:#dce7f5}
+nav{display:flex;gap:6px;padding:10px;background:white;overflow-x:auto}
+nav button{border:0;padding:11px 13px;border-radius:7px;background:#e6edf5;color:#142b4a;font-weight:bold;white-space:nowrap}
+nav button.active{background:#1769aa;color:white}
+main{padding:14px;max-width:850px;margin:auto}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:white;padding:15px;border-radius:12px;margin-bottom:13px;box-shadow:0 2px 8px #0000000d}
+h3{margin-top:0;color:#173b63}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#eaf2fb;padding:14px;border-radius:9px}
+.stat small{color:#52657c}
+.stat strong{display:block;font-size:18px;margin-top:6px}
+input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #cbd5e1;border-radius:7px;font-size:16px;background:white}
+label{font-weight:bold;font-size:14px}
+button.primary{background:#1769aa;color:white;border:0;padding:12px 16px;border-radius:7px;font-weight:bold;width:100%;font-size:16px}
+button.danger{background:#b42318;color:white;border:0;padding:7px 10px;border-radius:6px}
+button.secondary{background:#e7eef6;color:#173b63;border:0;padding:9px;border-radius:6px}
+.item{border-bottom:1px solid #e5eaf0;padding:12px 0}
+.item:last-child{border-bottom:0}
+.muted{color:#64748b;font-size:13px}
+.good{color:#13804a;font-weight:bold}
+.bad{color:#b42318;font-weight:bold}
+.receipt{border:1px dashed #64748b;padding:14px;background:white}
+footer{text-align:center;padding:20px;color:#718096;font-size:12px}
+</style>
+</head>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("UNIBIZ PRO Offline Ready"))
+      .catch(error => console.error(error));
+  });
+}
+</script>
+  
+<div style="background:#123b68;color:white;padding:20px;border-radius:12px;margin:15px;">
+  <h1>UNIBIZ PRO</h1>
+  <h2>Dashboard</h2>
+  <p>Welcome to UNIBIZ PRO</p>
+  <p>Business Management System</p>
+  <p>Products | Sales | Debt | Expenses | Profit</p>
+</div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("UNIBIZ PRO Offline Ready"))
+      .catch(error => console.error(error));
+  });
+}
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("UNIBIZ PRO Offline Ready"))
+      .catch(error => console.error(error));
+  });
+}
+</script>
+  
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(registration => {
+        console.log("UNIBIZ PRO Offline Ready");
+      })
+      .catch(error => {
+        console.error("Service Worker Error:", error);
+      });
+  });
+}
+</script>
+</body>
+</html>
+
+<body>
+
+<header>
+<h2>UNIBIZ PRO</h2>
+<p>Universal Business Management System 1.3</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
+<button onclick="showPage('products',this)">Products</button>
+<button onclick="showPage('sales',this)">Sales</button>
+<button onclick="showPage('customers',this)">Customers</button>
+<button onclick="showPage('debts',this)">Debts</button>
+<button onclick="showPage('history',this)">History</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="panel active">
+<div class="card">
+<h3>Business Dashboard</h3>
+<label>Business Name</label>
+<input id="businessName" placeholder="Business name">
+<button class="secondary" onclick="saveBusiness()">Save Business Name</button>
+</div>
+
+<div class="stats">
+<div class="stat"><small>Total Products</small><strong id="productCount">0</strong></div>
+<div class="stat"><small>Stock Value</small><strong id="stockValue">0 Birr</strong></div>
+<div class="stat"><small>Total Sales</small><strong id="totalSales">0 Birr</strong></div>
+<div class="stat"><small>Gross Profit</small><strong id="grossProfit">0 Birr</strong></div>
+<div class="stat"><small>Cash Received</small><strong id="cashReceived">0 Birr</strong></div>
+<div class="stat"><small>Outstanding Debt</small><strong id="creditTotal">0 Birr</strong></div>
+<div class="stat"><small>Total Customers</small><strong id="customerCount">0</strong></div>
+<div class="stat"><small>Credit Payments</small><strong id="debtCollected">0 Birr</strong></div>
+</div>
+
+<div class="card" style="margin-top:13px">
+<h3>Business Summary</h3>
+<p class="muted">Gross Profit = Sales Revenue − Cost of Goods Sold. This is before other business expenses.</p>
+<p id="summary">No sales recorded yet.</p>
+</div>
+</section>
+
+<section id="products" class="panel">
+<div class="card">
+<h3>Product Management</h3>
+<label>Product Name</label>
+<input id="pName" placeholder="Product name">
+<label>Purchase Price (Birr)</label>
+<input id="pBuy" type="number" min="0" placeholder="Purchase price">
+<label>Selling Price (Birr)</label>
+<input id="pSell" type="number" min="0" placeholder="Selling price">
+<label>Quantity</label>
+<input id="pQty" type="number" min="0" step="1" placeholder="Quantity">
+<button class="primary" onclick="addProduct()">Add Product</button>
+</div>
+<div class="card">
+<h3>Product List</h3>
+<div id="productList"></div>
+</div>
+</section>
+
+<section id="sales" class="panel">
+<div class="card">
+<h3>New Sale / አዲስ ሽያጭ</h3>
+<label>Select Product</label>
+<select id="saleProduct" onchange="updateSalePrice()">
+<option value="">Select product</option>
+</select>
+<label>Quantity</label>
+<input id="saleQty" type="number" min="1" step="1" oninput="calculateSale()">
+<label>Selling Price per Unit (Birr)</label>
+<input id="salePrice" type="number" min="0" oninput="calculateSale()">
+<label>Sale Type</label>
+<select id="saleType">
+<option value="Simple Sale">Simple Sale</option>
+<option value="Invoice/Receipt">Invoice / Receipt</option>
+</select>
+<label>Payment Method</label>
+<select id="paymentType">
+<option value="Cash">Cash</option>
+<option value="Credit">Credit</option>
+</select>
+<label>Customer Name</label>
+<input id="customerName" placeholder="Customer name">
+<div class="stat">
+<small>Sale Total</small>
+<strong id="saleTotal">0 Birr</strong>
+</div>
+<br>
+<button class="primary" onclick="recordSale()">Record Sale</button>
+</div>
+<div class="card">
+<h3>Latest Receipt</h3>
+<div id="receiptArea" class="muted">No receipt yet.</div>
+</div>
+</section>
+
+<section id="customers" class="panel">
+<div class="card">
+<h3>Register Customer / ደንበኛ መመዝገቢያ</h3>
+<label>Customer Name</label>
+<input id="cName" placeholder="Full name">
+<label>Phone Number</label>
+<input id="cPhone" type="tel" placeholder="Phone number">
+<label>Address</label>
+<input id="cAddress" placeholder="Address">
+<button class="primary" onclick="addCustomer()">Save Customer</button>
+</div>
+<div class="card">
+<h3>Customer List & Balances</h3>
+<div id="customerList"></div>
+</div>
+</section>
+
+<section id="debts" class="panel">
+<div class="card">
+<h3>Collect Debt / ዕዳ መቀበያ</h3>
+<label>Select Outstanding Invoice</label>
+<select id="debtInvoice" onchange="showDebtBalance()">
+<option value="">Select invoice</option>
+</select>
+<div class="stat">
+<small>Remaining Debt</small>
+<strong id="remainingDebt">0 Birr</strong>
+</div>
+<br>
+<label>Amount Received (Birr)</label>
+<input id="debtAmount" type="number" min="0" placeholder="Payment amount">
+<label>Payment Method</label>
+<select id="debtMethod">
+<option value="Cash">Cash</option>
+<option value="Bank">Bank</option>
+<option value="Mobile Money">Mobile Money</option>
+</select>
+<button class="primary" onclick="collectDebt()">Record Debt Payment</button>
+</div>
+<div class="card">
+<h3>Outstanding Debts</h3>
+<div id="debtList"></div>
+</div>
+<div class="card">
+<h3>Debt Payment History</h3>
+<div id="paymentList"></div>
+</div>
+</section>
+
+<section id="history" class="panel">
+<div class="card">
+<h3>Sales History</h3>
+<div id="salesList"></div>
+</div>
+</section>
+
+</main>
+
+<footer>UNIBIZ PRO 1.3 | Offline Business Management</footer>
+
+<script>
+let items=JSON.parse(localStorage.getItem("unibizItems")||"[]");
+let sales=JSON.parse(localStorage.getItem("unibizSales")||"[]");
+let customers=JSON.parse(localStorage.getItem("unibizCustomers")||"[]");
+let debtPayments=JSON.parse(localStorage.getItem("unibizDebtPayments")||"[]");
+
+function money(n){
+ return Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2})+" Birr";
+}
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+function saveItems(){localStorage.setItem("unibizItems",JSON.stringify(items));}
+function saveSales(){localStorage.setItem("unibizSales",JSON.stringify(sales));}
+function saveCustomers(){localStorage.setItem("unibizCustomers",JSON.stringify(customers));}
+function savePayments(){localStorage.setItem("unibizDebtPayments",JSON.stringify(debtPayments));}
+
+function showPage(page,btn){
+ document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ renderAll();
+}
+function saveBusiness(){
+ localStorage.setItem("unibizBusiness",document.getElementById("businessName").value.trim());
+ alert("Business name saved!");
+}
+
+function addProduct(){
+ let name=document.getElementById("pName").value.trim();
+ let buy=Number(document.getElementById("pBuy").value);
+ let sell=Number(document.getElementById("pSell").value);
+ let qty=Number(document.getElementById("pQty").value);
+ if(!name||document.getElementById("pBuy").value===""||
+ document.getElementById("pSell").value===""||
+ document.getElementById("pQty").value===""){
+  alert("Fill in all product fields.");return;
+ }
+ if(buy<0||sell<0||qty<0||!Number.isInteger(qty)){
+  alert("Enter valid prices and whole quantity.");return;
+ }
+ items.push({id:Date.now().toString()+Math.random(),name,buy,sell,qty});
+ saveItems();
+ ["pName","pBuy","pSell","pQty"].forEach(id=>document.getElementById(id).value="");
+ renderAll();
+ alert("Product added!");
+}
+function deleteProduct(id){
+ if(sales.some(s=>s.productId===id)){
+  alert("This product has sales history and cannot be deleted.");return;
+ }
+ if(confirm("Delete this product?")){
+  items=items.filter(p=>p.id!==id);saveItems();renderAll();
+ }
+}
+function renderProducts(){
+ let el=document.getElementById("productList");
+ el.innerHTML=items.length?items.map(p=>`
+ <div class="item">
+ <b>${safe(p.name)}</b>
+ <div class="muted">Buy: ${money(p.buy)} | Sell: ${money(p.sell)}</div>
+ <div>Stock: ${p.qty}</div>
+ <button class="danger" onclick="deleteProduct('${safe(p.id)}')">Delete</button>
+ </div>`).join(""):"<p class='muted'>No products yet.</p>";
+}
+function renderProductOptions(){
+ let el=document.getElementById("saleProduct"),old=el.value;
+ el.innerHTML='<option value="">Select product</option>';
+ items.forEach(p=>{
+  let o=document.createElement("option");
+  o.value=p.id;o.textContent=p.name+" (Stock: "+p.qty+")";el.appendChild(o);
+ });
+ if(items.some(p=>p.id===old))el.value=old;
+}
+function updateSalePrice(){
+ let p=items.find(x=>x.id===document.getElementById("saleProduct").value);
+ document.getElementById("salePrice").value=p?p.sell:"";
+ calculateSale();
+}
+function calculateSale(){
+ let q=Number(document.getElementById("saleQty").value);
+ let p=Number(document.getElementById("salePrice").value);
+ document.getElementById("saleTotal").textContent=money(q*p);
+}
+
+function findCustomer(name){
+ return customers.find(c=>c.name.trim().toLowerCase()===name.trim().toLowerCase());
+}
+function ensureCustomer(name){
+ if(!name)return;
+ if(!findCustomer(name)){
+  customers.push({id:Date.now().toString()+Math.random(),name:name,phone:"",address:""});
+  saveCustomers();
+ }
+}
+function recordSale(){
+ let id=document.getElementById("saleProduct").value;
+ let p=items.find(x=>x.id===id);
+ let q=Number(document.getElementById("saleQty").value);
+ let price=Number(document.getElementById("salePrice").value);
+ let payment=document.getElementById("paymentType").value;
+ let type=document.getElementById("saleType").value;
+ let customer=document.getElementById("customerName").value.trim();
+
+ if(!p){alert("Select a product.");return;}
+ if(!document.getElementById("saleQty").value||
+ !document.getElementById("salePrice").value||
+ !Number.isInteger(q)||q<=0||price<0){
+  alert("Enter valid quantity and price.");return;
+ }
+ if(q>p.qty){alert("Insufficient stock. Available: "+p.qty);return;}
+ if(payment==="Credit"&&!customer){
+  alert("Enter customer name for a credit sale.");return;
+ }
+
+ let total=q*price,cost=q*Number(p.buy);
+ let s={
+  id:Date.now().toString()+Math.random(),
+  invoice:"UB-"+Date.now().toString().slice(-8),
+  productId:p.id,product:p.name,qty:q,price:price,
+  total:total,cost:cost,profit:total-cost,
+  type:type,payment:payment,
+  customer:customer||"Walk-in Customer",
+  date:new Date().toLocaleString()
+ };
+ p.qty-=q;
+ sales.unshift(s);
+ if(payment==="Credit")ensureCustomer(customer);
+ saveItems();saveSales();
+
+ document.getElementById("receiptArea").innerHTML=receiptHTML(s);
+ ["saleQty","salePrice","customerName"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("saleProduct").value="";
+ document.getElementById("saleTotal").textContent=money(0);
+ renderAll();
+ alert("Sale recorded successfully!");
+}
+
+function paidFor(saleId){
+ return debtPayments.filter(x=>x.saleId===saleId)
+ .reduce((sum,x)=>sum+Number(x.amount),0);
+}
+function balanceFor(s){
+ if(s.payment!=="Credit")return 0;
+ return Math.max(0,Number(s.total)-paidFor(s.id));
+}
+function receiptHTML(s){
+ return `<div class="receipt">
+ <h3 style="text-align:center">UNIBIZ PRO</h3>
+ <h4 style="text-align:center">SALES RECEIPT</h4>
+ <p><b>Invoice:</b> ${safe(s.invoice)}</p>
+ <p><b>Date:</b> ${safe(s.date)}</p>
+ <p><b>Customer:</b> ${safe(s.customer)}</p><hr>
+ <p><b>Product:</b> ${safe(s.product)}</p>
+ <p><b>Quantity:</b> ${s.qty}</p>
+ <p><b>Unit Price:</b> ${money(s.price)}</p>
+ <h3>Total: ${money(s.total)}</h3>
+ <p>Payment: ${safe(s.payment)}</p>
+ <p>Sale Type: ${safe(s.type)}</p>
+ ${s.payment==="Credit"?"<p>Remaining debt: "+money(balanceFor(s))+"</p>":""}
+ <hr><p style="text-align:center">Thank you for your business!</p>
+ <button class="secondary" onclick="window.print()">Print Receipt</button>
+ </div>`;
+}
+function showReceipt(id){
+ let s=sales.find(x=>x.id===id);
+ if(!s)return;
+ showPage("sales",document.querySelectorAll("nav button")[2]);
+ document.getElementById("receiptArea").innerHTML=receiptHTML(s);
+}
+
+function addCustomer(){
+ let name=document.getElementById("cName").value.trim();
+ let phone=document.getElementById("cPhone").value.trim();
+ let address=document.getElementById("cAddress").value.trim();
+ if(!name){alert("Enter customer name.");return;}
+ if(findCustomer(name)){alert("This customer already exists.");return;}
+ customers.push({id:Date.now().toString()+Math.random(),name,phone,address});
+ saveCustomers();
+ ["cName","cPhone","cAddress"].forEach(id=>document.getElementById(id).value="");
+ renderAll();
+ alert("Customer saved!");
+}
+function customerBalance(name){
+ return sales.filter(s=>s.payment==="Credit"&&
+ s.customer.toLowerCase()===name.toLowerCase())
+ .reduce((sum,s)=>sum+balanceFor(s),0);
+}
+function customerCreditSales(name){
+ return sales.filter(s=>s.payment==="Credit"&&
+ s.customer.toLowerCase()===name.toLowerCase())
+ .reduce((sum,s)=>sum+Number(s.total),0);
+}
+function renderCustomers(){
+ let el=document.getElementById("customerList");
+ if(!customers.length){
+  el.innerHTML="<p class='muted'>No customers registered yet.</p>";return;
+ }
+ el.innerHTML=customers.map(c=>`
+ <div class="item">
+ <b>${safe(c.name)}</b>
+ <div class="muted">${safe(c.phone||"No phone")} | ${safe(c.address||"No address")}</div>
+ <div>Total credit purchases: ${money(customerCreditSales(c.name))}</div>
+ <div class="${customerBalance(c.name)>0?'bad':'good'}">
+ Outstanding: ${money(customerBalance(c.name))}
+ </div>
+ </div>`).join("");
+}
+
+function renderDebtOptions(){
+ let el=document.getElementById("debtInvoice"),old=el.value;
+ el.innerHTML='<option value="">Select invoice</option>';
+ sales.filter(s=>balanceFor(s)>0).forEach(s=>{
+  let o=document.createElement("option");
+  o.value=s.id;
+  o.textContent=s.invoice+" | "+s.customer+" | Due: "+money(balanceFor(s));
+  el.appendChild(o);
+ });
+ if(sales.some(s=>s.id===old&&balanceFor(s)>0))el.value=old;
+}
+function showDebtBalance(){
+ let id=document.getElementById("debtInvoice").value;
+ let s=sales.find(x=>x.id===id);
+ document.getElementById("remainingDebt").textContent=s?money(balanceFor(s)):money(0);
+}
+function collectDebt(){
+ let id=document.getElementById("debtInvoice").value;
+ let s=sales.find(x=>x.id===id);
+ let amount=Number(document.getElementById("debtAmount").value);
+ let method=document.getElementById("debtMethod").value;
+ if(!s){alert("Select an outstanding invoice.");return;}
+ if(!document.getElementById("debtAmount").value||amount<=0){
+  alert("Enter a valid payment amount.");return;
+ }
+ let balance=balanceFor(s);
+ if(amount>balance){
+  alert("Payment cannot be greater than remaining debt: "+money(balance));return;
+ }
+ debtPayments.unshift({
+  id:Date.now().toString()+Math.random(),
+  saleId:s.id,invoice:s.invoice,customer:s.customer,
+  amount:amount,method:method,date:new Date().toLocaleString()
+ });
+ savePayments();
+ document.getElementById("debtAmount").value="";
+ renderAll();
+ alert("Debt payment recorded successfully!");
+}
+function renderDebts(){
+ let outstanding=sales.filter(s=>balanceFor(s)>0);
+ document.getElementById("debtList").innerHTML=outstanding.length?
+ outstanding.map(s=>`
+ <div class="item">
+ <b>${safe(s.customer)}</b>
+ <div class="muted">${safe(s.invoice)} | ${safe(s.date)}</div>
+ <div>Original amount: ${money(s.total)}</div>
+ <div>Paid: ${money(paidFor(s.id))}</div>
+ <div class="bad">Remaining: ${money(balanceFor(s))}</div>
+ </div>`).join(""):"<p class='good'>No outstanding debts.</p>";
+
+ document.getElementById("paymentList").innerHTML=debtPayments.length?
+ debtPayments.map(p=>`
+ <div class="item">
+ <b>${safe(p.customer)}</b> — ${money(p.amount)}
+ <div class="muted">${safe(p.invoice)} | ${safe(p.method)} | ${safe(p.date)}</div>
+ </div>`).join(""):"<p class='muted'>No debt payments recorded.</p>";
+}
+function renderSales(){
+ let el=document.getElementById("salesList");
+ el.innerHTML=sales.length?sales.map(s=>`
+ <div class="item">
+ <b>${safe(s.product)}</b>
+ <div class="muted">${safe(s.invoice)} | ${safe(s.date)}</div>
+ <div>Customer: ${safe(s.customer)}</div>
+ <div>Quantity: ${s.qty} | Total: ${money(s.total)}</div>
+ <div>Payment: ${safe(s.payment)}</div>
+ <div class="good">Gross Profit: ${money(s.profit)}</div>
+ ${s.payment==="Credit"?"<div class='bad'>Remaining debt: "+money(balanceFor(s))+"</div>":""}
+ <button class="secondary" onclick="showReceipt('${safe(s.id)}')">View Receipt</button>
+ </div>`).join(""):"<p class='muted'>No sales recorded yet.</p>";
+}
+function renderDashboard(){
+ let stock=items.reduce((a,p)=>a+Number(p.buy)*Number(p.qty),0);
+ let revenue=sales.reduce((a,s)=>a+Number(s.total),0);
+ let profit=sales.reduce((a,s)=>a+Number(s.profit),0);
+ let cashSales=sales.filter(s=>s.payment==="Cash").reduce((a,s)=>a+Number(s.total),0);
+ let collected=debtPayments.reduce((a,p)=>a+Number(p.amount),0);
+ let outstanding=sales.reduce((a,s)=>a+balanceFor(s),0);
+ document.getElementById("productCount").textContent=items.length;
+ document.getElementById("stockValue").textContent=money(stock);
+ document.getElementById("totalSales").textContent=money(revenue);
+ document.getElementById("grossProfit").textContent=money(profit);
+ document.getElementById("cashReceived").textContent=money(cashSales+collected);
+ document.getElementById("creditTotal").textContent=money(outstanding);
+ document.getElementById("customerCount").textContent=customers.length;
+ document.getElementById("debtCollected").textContent=money(collected);
+ document.getElementById("summary").textContent=
+ "Transactions: "+sales.length+
+ " | Debt payments: "+debtPayments.length+
+ " | Registered customers: "+customers.length;
+}
+function renderAll(){
+ renderProducts();
+ renderProductOptions();
+ renderCustomers();
+ renderDebtOptions();
+ showDebtBalance();
+ renderDebts();
+ renderSales();
+ renderDashboard();
+}
+document.getElementById("businessName").value=
+ localStorage.getItem("unibizBusiness")||"";
+renderAll();
+</script>
+</body>
+</>
+
+<button id="installBtn" hidden>
+  Install UNIBIZ PRO
+</button>
+
+<script>
+let installPrompt;
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+
+  const btn = document.getElementById("installBtn");
+  btn.hidden = false;
+});
+
+document.getElementById("installBtn")
+  .addEventListener("click", async () => {
+    if (!installPrompt) return;
+
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    document.getElementById("installBtn").hidden = true;
+  });
+</script
+  </html>
